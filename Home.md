@@ -12,8 +12,10 @@ Welcome to the Git Basics wiki!
   ## Step 2 - Configuring Git on your system.
     * Configure git with your username.
              `git config --global user.name = "<Your_username>"`
+
     * Configure git with your email ID registered with your GitHub ID.
              `git config --global user.email = "<E-mail_ID>"`
+
     * Password will be asked when you push or pull for first time after configuration.
 
   ## Step 3 - Initializing the local repository.
@@ -21,21 +23,29 @@ Welcome to the Git Basics wiki!
     * Or if you already have a project folder you just need to navigate the git console to the exciting folder.
     * Initialize the repository.
               `git init`
+
     * Initialize remote repository for the local repository.
               `git remote add <Name_of_remote_repository or origin> <URL_of_remote_repository>`
+
     * If you are initializing the local repository for the first time you have to sync the remote repository with the 
       local repository.
               `git pull <origin> <branch>`
+
       Initially branch is set to master. And origin is the name of the remote repository. If the local and remote 
       repository doesn't match you can rebase(--rebase) the branch.
               `git pull --rebase <origin> <branch>`
+
   ## Step 4 - Pushing the local repository to the remote.
     * First we have to add the files in the local repository to the git working set.
               `git add <file_name>`  or  `git add <folder_name/ >`
+
       If you want to add all the files and folders.
               `git add . `
+
     * Now commit the changes to the working set to push it to the remote repository.
               `git commit -m "Any_comment_for_the_commit" `
+
     * Finally push the working set to the remote repository.
               `git push <origin> <branch>`
+
 
