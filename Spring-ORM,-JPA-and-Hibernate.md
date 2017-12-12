@@ -2,7 +2,8 @@
 ## XML Config
 
   ### DataSource
-    * First we are going to setup data source (i.e., configuring data base)
+    * First we are going to setup data source (i.e., configuring data base), add required XML namespaces(xmlns) for the 
+      tags we are going to use.
     * Create a bean with name "dataSource" and implement any DataSource class, I'm going to use "BasicDataSources" class 
       from "Commons-dbcp2.jar" 
 
@@ -20,3 +21,26 @@
       'setDriverClassName()' is invoked with 'value="org.h2.Driver"' being argument to the setter method.
     * The properties defined are the basic properties required for basic database connectivity similar to simple JDBC 
       connection.
+
+  ### SessionFactory
+    * This bean is used to create connection with the data base using the 'dataSource' bean that we just configured.
+    * I'm going to implement 'LocalSessionFactoryBean' class in this bean from the Spring-ORM.jar .
+      
+      <bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+		<property name="dataSource" ref="dataSource" />
+		<property name="packagesToScan">
+			<list>
+				<value>base_package_name</value>
+			</list>
+		</property>
+		<property name="hibernateProperties">
+
+			<props>
+
+				<prop key="hibernate.dialect">org.hibernate.dialect.Your_DataBase_Dialect</prop>
+				<prop key="hibernate.show_sql">true</prop>
+				<prop key="hibernate.hbm2ddl.auto">update</prop>
+			</props>
+
+		</property>
+      </bean>
