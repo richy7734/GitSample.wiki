@@ -26,7 +26,7 @@
     * This bean is used to create connection with the data base using the 'dataSource' bean that we just configured.
     * I'm going to implement 'LocalSessionFactoryBean' class in this bean from the Spring-ORM.jar .
       
-      <bean id="sessionFactory" class="org.springframework.orm.hibernate4.LocalSessionFactoryBean">
+      <bean id="sessionFactory" class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
 		<property name="dataSource" ref="dataSource" />
 		<property name="packagesToScan">
 			<list>
@@ -39,8 +39,20 @@
 
 				<prop key="hibernate.dialect">org.hibernate.dialect.Your_DataBase_Dialect</prop>
 				<prop key="hibernate.show_sql">true</prop>
-				<prop key="hibernate.hbm2ddl.auto">update</prop>
+				<prop key="hibernate.format_sql">true</prop>
+                                <prop key="hibernate.hbm2ddl.auto">update</prop>
 			</props>
 
 		</property>
       </bean>
+
+    * The 'dataSource' property is referring to the 'dataSource' bean that we configured earlier. SessionFactory will use 
+      this to establish connection with the data base.
+    * The next property is 'packagesToSacn', we specify the packages where the '@Entity' annotated classes are declared. 
+      @Entity annotation specifies the class is a persistence eligible POJO.
+    * So after this, the application has established the connection with the data base and Spring ORM starts to map the 
+      data base with the @Entity annotated classes. This mapping is supported by the Hibernate framework, so is the next 
+      property. 'hibernateProperties' are wrapped in the 'java.util.properties' using '<props>' tag.
+      1. hibernate.dialect -> Specifies the DDL type to be used for automatic DDL generation by hibernate. Dialect classes 
+           that can be used are in 'Hibernate-Core.jar'. So before configuring hibernate we should make sure Hibernate 
+           supports the data base we have selected.
