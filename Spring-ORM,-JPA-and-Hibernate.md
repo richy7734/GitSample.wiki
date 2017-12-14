@@ -79,3 +79,84 @@
       from the 'sessionFactory'.
     * '<tx:annotation-driven/>' enables the @Transactional annotation, which denotes that the transactions in annotated 
       classes and methods are to be handled by transactionManager.
+
+## JAVA Config
+  
+  * There is not much difference in XML and Java versions of the configuration.
+
+    @Configuration
+    @ComponentScan(basePackages = {"base_package_name"})
+    @EnableTransactionManagement
+    public class HibernateConfig {
+	
+	/*
+	 * Data Base Configurations
+	 * */
+	private final static String DATABASE_URL = "jdbc:h2:tcp://localhost/~/test7";
+	private final static String DATABASE_DRIVER = "org.h2.Driver";
+	private final static String DATABASE_DIALECT = "org.hibernate.dialect.H2Dialect";
+	private final static String DATABASE_USERNAME = "sa7";
+	private final static String DATABASE_PASSOWRD = "";
+	
+	
+	/*
+	 * DataSource Bean
+	 * */
+	@Bean(name="dataSource")
+	public DataSource getDataSource(){
+
+		BasicDataSource basicDataSource = new BasicDataSource();
+		
+		/*
+		 * Giving Data Source Configuration
+		 * */
+		basicDataSource.setDriverClassName(DATABASE_DRIVER);
+		basicDataSource.setUrl(DATABASE_URL);
+		basicDataSource.setUsername(DATABASE_USERNAME);
+		basicDataSource.setPassword(DATABASE_PASSOWRD);
+		
+		return basicDataSource;
+	}
+	
+	/*
+	 * Session Factory Bean
+	 * */
+	@Bean
+	public SessionFactory getSessionFactory(DataSource dataSource){
+		
+		LocalSessionFactoryBuilder sessionBuilder = new LocalSessionFactoryBuilder(dataSource);
+				
+		sessionBuilder.addProperties(getHibernateProperties());
+		sessionBuilder.scanPackages("com.niit.TechWorldBackEnd");
+		
+		return sessionBuilder.buildSessionFactory();
+	}
+
+	/*
+	 *For Hibernate Properties 
+	 * */
+	public Properties getHibernateProperties() {
+		
+		Properties properties = new Properties(); 
+		
+		properties.put("hibernate.dialect", DATABASE_DIALECT);
+		properties.put("hibernate.show_sql", "true");
+		properties.put("hibernate.format_sql", "true");
+		properties.put("hibernate.hbm2ddl.auto", "update");
+		
+		return properties;
+	}
+	
+	/*
+	 * Hibernate Transaction Manager
+	 * */
+	@Bean
+	public HibernateTransactionManager getHibernateTransactionManager(SessionFactory sessionFactory){
+		
+		HibernateTransactionManager transactionManager = new HibernateTransactionManager(sessionFactory);
+		
+		return transactionManager;
+	}
+    }
+
+    * Here @EnableTransactionManagement annotation is equivalent to <tx:annotation-driven />
