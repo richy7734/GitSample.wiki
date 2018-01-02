@@ -170,7 +170,7 @@
 # CRUD
 
   As we know CRUD stands for 
-    * C - Create
-    * R - Retrive
-    * U - Update
-    * D - Delete
+    C - Create
+    R - Retrieve
+    U - Update
+    D - Delete
