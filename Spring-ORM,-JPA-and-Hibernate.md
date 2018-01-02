@@ -162,3 +162,11 @@
     * Here `@EnableTransactionManagement` annotation is equivalent to `<tx:annotation-driven />`
     * `@Configuration` annotation is provided by spring that primarily denotes that the class is a configuration class but 
       it's another important property is, the class is converted as a bean by spring.
+
+# CRUD
+
+  As we know CRUD stands for-
+    C - Create
+    R - Retrive
+    U - Update
+    D - Delete
