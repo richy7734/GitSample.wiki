@@ -83,15 +83,14 @@
 ## JAVA Config
   
   * There is not much difference in XML and Java versions of the configuration.
-
+    
+  ### Config
+    
     @Configuration
     @ComponentScan(basePackages = {"base_package_name"})
     @EnableTransactionManagement
     public class HibernateConfig {
 	
-	/*
-	 * Data Base Configurations
-	 * */
 	private final static String DATABASE_URL = "jdbc:h2:tcp://localhost/~/test7";
 	private final static String DATABASE_DRIVER = "org.h2.Driver";
 	private final static String DATABASE_DIALECT = "org.hibernate.dialect.H2Dialect";
@@ -116,47 +115,50 @@
 		basicDataSource.setPassword(DATABASE_PASSOWRD);
 		
 		return basicDataSource;
-	}
+        }
 	
-	/*
-	 * Session Factory Bean
-	 * */
-	@Bean
-	public SessionFactory getSessionFactory(DataSource dataSource){
+        /*
+         * Session Factory Bean
+         * */
+        @Bean
+        public SessionFactory getSessionFactory(DataSource dataSource){
 		
-		LocalSessionFactoryBuilder sessionBuilder = new LocalSessionFactoryBuilder(dataSource);
+	        LocalSessionFactoryBuilder sessionBuilder = new LocalSessionFactoryBuilder(dataSource);
 				
-		sessionBuilder.addProperties(getHibernateProperties());
-		sessionBuilder.scanPackages("com.niit.TechWorldBackEnd");
+	        sessionBuilder.addProperties(getHibernateProperties());
+	        sessionBuilder.scanPackages("com.niit.TechWorldBackEnd");
 		
-		return sessionBuilder.buildSessionFactory();
-	}
+	        return sessionBuilder.buildSessionFactory();
+        }
 
-	/*
-	 *For Hibernate Properties 
-	 * */
-	public Properties getHibernateProperties() {
+        /*
+         *For Hibernate Properties 
+         * */
+         public Properties getHibernateProperties() {
 		
-		Properties properties = new Properties(); 
+         	Properties properties = new Properties(); 
 		
-		properties.put("hibernate.dialect", DATABASE_DIALECT);
-		properties.put("hibernate.show_sql", "true");
-		properties.put("hibernate.format_sql", "true");
-		properties.put("hibernate.hbm2ddl.auto", "update");
+	        properties.put("hibernate.dialect", DATABASE_DIALECT);
+	        properties.put("hibernate.show_sql", "true");
+	        properties.put("hibernate.format_sql", "true");
+	        properties.put("hibernate.hbm2ddl.auto", "update");
 		
-		return properties;
-	}
+	        return properties;
+        }
 	
-	/*
-	 * Hibernate Transaction Manager
-	 * */
-	@Bean
-	public HibernateTransactionManager getHibernateTransactionManager(SessionFactory sessionFactory){
+        /*
+         * Hibernate Transaction Manager
+         * */
+        @Bean
+        public HibernateTransactionManager getHibernateTransactionManager(SessionFactory sessionFactory){
 		
-		HibernateTransactionManager transactionManager = new HibernateTransactionManager(sessionFactory);
+	        HibernateTransactionManager transactionManager = new HibernateTransactionManager(sessionFactory);
 		
-		return transactionManager;
-	}
+	        return transactionManager;
+        }
     }
 
-    * Here @EnableTransactionManagement annotation is equivalent to <tx:annotation-driven />
+###
+    * Here `@EnableTransactionManagement` annotation is equivalent to `<tx:annotation-driven />`
+    * `@Configuration` annotation is provided by spring that primarily denotes that the class is a configuration class but 
+      it's another important property is, the class is converted as a bean by spring.
