@@ -5,8 +5,7 @@ Welcome to the Git Basics wiki!
   ## Step 1 - Creating remote repository.
     * Create a new repository from your GitHub or BitBucket ID.
     * Give name and description(optional) to your repository.
-    * Select the repository type i.e., private or public based on your requirement. Basically you can select Public since 
-      it's free.
+    * Select the repository type i.e., private or public based on your requirement.
     * Then select "Initialize this repository with a README".
 
   ## Step 2 - Configuring Git on your system.
