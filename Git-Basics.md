@@ -10,10 +10,10 @@ Welcome to the Git Basics wiki!
 
   ## Step 2 - Configuring Git on your system.
     * Configure git with your username.
-             `git config --global user.name = "<Your_username>"`
+             `git config --global user.name <Your_username>`
 
     * Configure git with your email ID registered with your GitHub ID.
-             `git config --global user.email = "<E-mail_ID>"`
+             `git config --global user.email <E-mail_ID>`
 
     * Password will be asked when you push or pull for first time after configuration.
 
